@@ -2,7 +2,19 @@ import React from "react";
 import { renderToString } from "react-dom/server";
 
 import App from "./App";
-import { description, handle, links, name, site, topics } from "./profile";
+import {
+  city,
+  description,
+  education,
+  employer,
+  handle,
+  jobTitle,
+  links,
+  name,
+  site,
+  topics,
+  work,
+} from "./profile";
 
 const person = `${site}#person`;
 
@@ -37,11 +49,17 @@ const graph = {
       url: site,
       image: `${site}portrait-512.png`,
       description,
+      jobTitle,
+      worksFor: { "@type": "Organization", ...employer },
+      homeLocation: { "@type": "City", name: city },
+      alumniOf: { "@type": "CollegeOrUniversity", name: "SLIIT" },
       knowsAbout: topics,
       sameAs: links.map((link) => link.uri),
     },
   ],
 };
+
+export { description };
 
 export const markup = () =>
   renderToString(
@@ -52,13 +70,27 @@ export const markup = () =>
 
 export const structuredData = JSON.stringify(graph);
 
+const list = (items) => items.map((item) => `- ${item}`).join("\n");
+
 export const llmsTxt = `# ${name}
 
 > ${description}
 
 This is the personal site of ${name}, known online as ${handle}.
 
+## Work
+
+${list(work)}
+
+## Education
+
+${list(education)}
+
+## Topics
+
+${list(topics)}
+
 ## Profiles
 
-${links.map((link) => `- [${link.name}](${link.uri})`).join("\n")}
+${list(links.map((link) => `[${link.name}](${link.uri})`))}
 `;

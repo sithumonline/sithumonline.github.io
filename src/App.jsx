@@ -12,7 +12,7 @@ import {
 
 import portrait from "./assets/images/portrait.webp";
 import HuggingFace from "./huggingface";
-import { links, name } from "./profile";
+import { city, employer, links, name } from "./profile";
 import Stage from "./Stage";
 
 const icons = {
@@ -78,6 +78,15 @@ function App() {
 
         <p className="mt-8 leading-loose">
           {name}, a <Stamp>Gopher</Stamp> and <Stamp>Linux lover</Stamp>.
+        </p>
+        <p className="mt-4 max-w-[62ch] leading-relaxed text-ash">
+          Backend engineer at{" "}
+          <a href={employer.url} className="cite">
+            {employer.name}
+          </a>{" "}
+          in {city}. I build Go services that connect payments to more than 30 point-of-sale
+          systems, used by thousands of restaurants. I studied software engineering at SLIIT and
+          the University of Malaya.
         </p>
 
         <nav aria-label="Profiles" className="mt-8">
