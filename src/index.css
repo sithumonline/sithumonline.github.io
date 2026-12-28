@@ -1,3 +1,115 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@font-face {
+  font-family: "Anton";
+  src: url("./assets/fonts/anton.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "OpenMono";
+  src: url("./assets/fonts/openmono-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "OpenMono";
+  src: url("./assets/fonts/openmono-700.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+@layer base {
+  html {
+    @apply bg-ground;
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-ground font-mono text-[15px] text-bone antialiased;
+  }
+  ::selection {
+    @apply bg-blood text-ground;
+  }
+  :focus-visible {
+    outline: 2px solid theme("colors.blood");
+    outline-offset: 4px;
+  }
+}
+
+@layer components {
+  /* The screen runs behind the desk and fades into it. */
+  .screen {
+    @apply absolute bg-ground;
+    inset: 0 0 auto 0;
+    height: 46vh;
+  }
+  .screen::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent 45%, theme("colors.ground"));
+  }
+  .desk {
+    @apply relative px-6 pb-12;
+    padding-top: 34vh;
+  }
+  @screen lg {
+    .screen {
+      position: fixed;
+      height: 100%;
+    }
+    .screen::after {
+      background: linear-gradient(to right, theme("colors.ground") 43%, transparent 66%);
+    }
+    .desk {
+      @apply flex min-h-screen flex-col justify-center py-12;
+      width: 47vw;
+      max-width: 700px;
+      padding-left: clamp(32px, 4vw, 72px);
+      padding-right: 0;
+    }
+  }
+
+  .masthead {
+    @apply relative h-20 sm:h-36;
+    max-width: 640px;
+  }
+  /* Bleeds past the header so the pieces have room to swing. */
+  .masthead-stage {
+    @apply absolute;
+    inset: -3rem -0.75rem;
+  }
+  .portrait {
+    @apply h-20 w-20 shrink-0 rounded-lg border-4 border-blood sm:h-36 sm:w-36;
+  }
+  .wordmark {
+    @apply font-display uppercase text-blood;
+    font-size: clamp(76px, 10vw, 136px);
+    line-height: 0.86;
+    filter: url("#ink");
+  }
+
+  .stamp {
+    @apply relative inline-block whitespace-nowrap font-bold uppercase text-ground;
+    padding: 0 0.45ch;
+    isolation: isolate;
+    line-height: 1.5;
+  }
+  .stamp::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    @apply bg-blood;
+    filter: url("#ink");
+  }
+
+  .profile {
+    @apply flex items-center gap-3 whitespace-nowrap py-2.5 text-bone transition-colors hover:text-flare;
+  }
+
+  .cite {
+    @apply text-flare underline underline-offset-4 hover:text-bone;
+  }
+}

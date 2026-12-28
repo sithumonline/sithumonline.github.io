@@ -5,13 +5,14 @@
   "homepage": "https://sithum.online",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node scripts/prerender.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
     "react": "^18.0.0",
     "react-dom": "^18.0.0",
-    "react-icons": "^4.4.0"
+    "react-icons": "^4.4.0",
+    "three": "^0.188.0"
   },
   "devDependencies": {
     "@types/react": "^18.0.0",

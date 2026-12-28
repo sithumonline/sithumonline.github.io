@@ -1,2 +1,5 @@
-# https://www.robotstxt.org/robotstxt.html
+# Everyone is welcome, search engines and AI crawlers included.
 User-agent: *
+Allow: /
+
+Sitemap: https://sithum.online/sitemap.xml
