@@ -10,87 +10,104 @@ import {
   FaTwitterSquare,
 } from "react-icons/fa";
 
-import sithum from "./assets/images/sithum.jpg";
+import portrait from "./assets/images/portrait.webp";
 import HuggingFace from "./huggingface";
+import { links, name } from "./profile";
+import Stage from "./Stage";
+
+const icons = {
+  GitHub: FaGithubSquare,
+  Medium: FaMedium,
+  Facebook: FaFacebookSquare,
+  Instagram: FaInstagramSquare,
+  LinkedIn: FaLinkedin,
+  "Stack Overflow": FaStackOverflow,
+  Twitter: FaTwitterSquare,
+  DEV: FaDev,
+  "Hugging Face": HuggingFace,
+};
+
+const loadPipes = () => import("./three/pipes");
+const loadMasthead = () => import("./three/masthead");
+
+// The build renders this page to HTML in Node, where there is no window.
+const moving =
+  typeof window !== "undefined" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/** Roughens the edges of anything stamped in red, like ink on cheap paper. */
+function InkFilter() {
+  return (
+    <svg width="0" height="0" className="absolute" aria-hidden="true">
+      <filter id="ink" x="-10%" y="-20%" width="120%" height="140%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.05 0.08" numOctaves="2" seed="7" />
+        <feDisplacementMap in="SourceGraphic" scale="4" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </svg>
+  );
+}
+
+function Stamp({ children }) {
+  return <strong className="stamp">{children}</strong>;
+}
 
 function App() {
-  const icons = [
-    {
-      uri: "https://github.com/sithumonline",
-      Icon: FaGithubSquare,
-    },
-    {
-      uri: "https://medium.com/@sithumonline",
-      Icon: FaMedium,
-    },
-    {
-      uri: "https://www.facebook.com/sithumonline",
-      Icon: FaFacebookSquare,
-    },
-    {
-      uri: "https://www.instagram.com/sithumonline",
-      Icon: FaInstagramSquare,
-    },
-    {
-      uri: "https://www.linkedin.com/in/sithumonline",
-      Icon: FaLinkedin,
-    },
-    {
-      uri: "https://stackoverflow.com/users/12165840/xeon",
-      Icon: FaStackOverflow,
-    },
-    {
-      uri: "https://twitter.com/sithumonline",
-      Icon: FaTwitterSquare,
-    },
-    {
-      uri: "https://dev.to/sithumonline",
-      Icon: FaDev,
-    },
-    {
-      uri: "https://huggingface.co/sithumonline",
-      Icon: HuggingFace,
-    },
-  ];
-
   return (
-    <div className="flex flex-col md:flex-row">
-      <div class="w-full md:w-1/2 bg-gradient-to-r from-green-400 to-blue-500 flex flex-col justify-center p-10 md:p-0">
-        <div className="flex justify-center">
-          <div className="group h-auto sm:max-w-sm md:max-w-md xl:max-w-lg shadow-lg bg-white/60 backdrop-blur-[5px] md:m-6 lg:m-10 p-5 md:p-10 rounded-3xl transform hover:-rotate-6 transition-all duration-300">
-            <img
-              id="image"
-              src={sithum}
-              className="rounded-3xl group-hover:rotate-[12deg] transition-all duration-300"
-            />
-          </div>
-        </div>
+    <>
+      <InkFilter />
+      <div className="screen">
+        <Stage load={loadPipes} playing={moving} className="h-full" />
       </div>
-      <div className="w-full md:w-1/2 min-h-[65vh] md:min-h-screen bg-[#121212] py-6 flex flex-col justify-center sm:py-12">
-        <div className="group relative py-3 sm:max-w-xl sm:mx-auto m-10 p-5 md:py-3 mb-20 transform md:scale-[0.80] lg:scale-[1.03]">
-          <div className="absolute inset-0 bg-gradient-to-r from-green-400 to-blue-500 shadow-lg transform -skew-y-3 md:-skey-y-6 sm:skew-y-0 -rotate-6 rounded-3xl group-hover:bg-gradient-to-l group-hover:rotate-6 transition-all duration-300"></div>
-          <div className="relative px-4 py-10 bg-white/60 backdrop-blur-[5px] shadow-lg rounded-3xl sm:p-20 group-hover:-rotate-6 transition-all duration-300">
-            <div className="max-w-md mx-auto">
-              <div className="grid grid-rows-3 grid-cols-3 gap-4">
-                {icons.map((icon, index) => {
-                  return (
-                    <a
-                      key={index}
-                      href={icon.uri}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex justify-center items-center odd:hover:text-[#fd1d7c] even:hover:text-blue-500"
-                    >
-                      <icon.Icon className="h-14 w-14 md:h-20 md:w-20 fill-current transition-all duration-200" />
-                    </a>
-                  );
-                })}
+
+      <main className="desk">
+        <header className="masthead">
+          <h1 className="sr-only">{name}</h1>
+          <Stage
+            load={loadMasthead}
+            playing={moving}
+            className="masthead-stage"
+            fallback={
+              <div className="flex items-end gap-5">
+                <img src={portrait} alt={`Portrait of ${name}`} width="512" height="512" className="portrait" />
+                <span className="wordmark" aria-hidden="true">
+                  Sithum
+                </span>
               </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+            }
+          />
+        </header>
+
+        <p className="mt-8 leading-loose">
+          {name}, a <Stamp>Gopher</Stamp> and <Stamp>Linux lover</Stamp>.
+        </p>
+
+        <nav aria-label="Profiles" className="mt-8">
+          <ul className="grid grid-cols-2 gap-x-6 sm:grid-cols-3">
+            {links.map((link) => {
+              const Icon = icons[link.name];
+              return (
+                <li key={link.uri}>
+                  <a href={link.uri} target="_blank" rel="me noopener noreferrer" className="profile">
+                    <Icon className="h-5 w-5 shrink-0 fill-current" aria-hidden="true" />
+                    {link.name}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+
+        <footer className="mt-10 text-ash">
+          Styled after{" "}
+          <a href="https://blood-lang.org" className="cite">
+            Blood
+          </a>
+          .{" "}
+          <a href="https://github.com/sithumonline/sithumonline.github.io" className="cite">
+            Source
+          </a>
+        </footer>
+      </main>
+    </>
   );
 }
 
